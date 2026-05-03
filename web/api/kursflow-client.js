@@ -82,6 +82,25 @@ export class KursflowClient {
     }
   }
 
+  async upsertCustomer({ externalCustomerId, externalCustomerSource, email, firstName, lastName, phone, acceptsMarketing, address }) {
+    try {
+      const body = {
+        externalCustomerId,
+        externalCustomerSource,
+        email,
+        firstName,
+        lastName,
+        phone,
+        acceptsMarketing,
+        address,
+      };
+      const response = await this.instance.post('/integrations/shopify/customer', body);
+      return response.data;
+    } catch (error) {
+      throw this._handleError(error);
+    }
+  }
+
   _handleError(error) {
     if (error.response) {
       return new KursflowApiError(
