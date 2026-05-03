@@ -72,6 +72,16 @@ export class KursflowClient {
     }
   }
 
+  async cancelBooking({ bookingId, reason, externalRefundId }) {
+    try {
+      const body = { reason, externalRefundId, externalSource: 'shopify' };
+      const response = await this.instance.post(`/bookings/${bookingId}/cancel`, body);
+      return response.data;
+    } catch (error) {
+      throw this._handleError(error);
+    }
+  }
+
   _handleError(error) {
     if (error.response) {
       return new KursflowApiError(
