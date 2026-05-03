@@ -1,0 +1,25 @@
+<div id="kursflow-widget"
+     data-layout="{{ block.settings.layout }}"
+     data-max="{{ block.settings.max_items }}"
+     data-tenant="{{ block.settings.tenant_slug }}">
+</div>
+<script src="https://{{ block.settings.tenant_slug }}.kursflow.de/widget.js?layout={{ block.settings.layout }}" defer></script>
+
+{% schema %}
+{
+  "name": "kursflow Kurse",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "tenant_slug", "label": "kursflow Tenant-Slug", "default": "" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "liste", "label": "Liste" },
+      { "value": "grid", "label": "Grid" },
+      { "value": "kompakt", "label": "Kompakt" }
+    ], "default": "liste" },
+    { "type": "range", "id": "max_items", "label": "Max. Anzahl Kurse", "min": 1, "max": 50, "step": 1, "default": 10 }
+  ],
+  "presets": [
+    { "name": "kursflow Kurse" }
+  ]
+}
+{% endschema %}
